@@ -2,15 +2,77 @@
 <html>
 <head>
   <title>Bank Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Telegram Mini App Script -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 200px;
+      font-size: 16px;
+    }
+  </style>
 </head>
+
 <body>
+
   <h1>Bank Job Quiz</h1>
+
+  <!-- Start Button -->
   <button onclick="startQuiz()">Start Quiz</button>
 
+  <!-- Quiz Section -->
+  <div id="quiz" style="display:none;">
+    <h2>Question 1</h2>
+    <p>What is RBI full form?</p>
+
+    <button onclick="checkAnswer('a')">Reserve Bank of India</button>
+    <button onclick="checkAnswer('b')">Random Bank India</button>
+  </div>
+
+  <!-- Result Section -->
+  <div id="result" style="display:none;">
+    <h2 id="scoreText"></h2>
+    <button onclick="openAd()">Next Quiz</button>
+  </div>
+
   <script>
+    let score = 0;
+
     function startQuiz() {
-      alert("Quiz Started!");
+      document.getElementById("quiz").style.display = "block";
+    }
+
+    function checkAnswer(answer) {
+      if (answer === 'a') {
+        score = 1;
+      } else {
+        score = 0;
+      }
+
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("scoreText").innerText = "Your Score: " + score + "/1";
+    }
+
+    function openAd() {
+      window.location.href = "YOUR_MONETAG_LINK";
+    }
+
+    // Telegram ready
+    if (window.Telegram.WebApp) {
+      Telegram.WebApp.expand();
     }
   </script>
+
 </body>
 </html>
