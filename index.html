@@ -7,6 +7,9 @@
   <!-- Telegram Mini App Script -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
+  <!-- Monetag SDK Script -->
+  <script src="//libtl.com/sdk.js" data-zone="10801698" data-sdk="show_10801698"></script>
+
   <style>
     body {
       font-family: Arial;
@@ -19,6 +22,9 @@
       padding: 10px;
       width: 200px;
       font-size: 16px;
+    }
+    #quiz, #result {
+      margin-top: 20px;
     }
   </style>
 </head>
@@ -42,7 +48,7 @@
   <!-- Result Section -->
   <div id="result" style="display:none;">
     <h2 id="scoreText"></h2>
-    <button onclick="openAd()">Next Quiz</button>
+    <button onclick="openAd()">Next Quiz / Show Ad</button>
   </div>
 
   <script>
@@ -50,6 +56,7 @@
 
     function startQuiz() {
       document.getElementById("quiz").style.display = "block";
+      document.getElementById("result").style.display = "none";
     }
 
     function checkAnswer(answer) {
@@ -65,10 +72,16 @@
     }
 
     function openAd() {
-      window.location.href = "YOUR_MONETAG_LINK";
+      // Show Monetag ad inside the app if SDK loaded
+      if (window.Monetag && Monetag.showAd) {
+        Monetag.showAd();
+      } else {
+        // Fallback: redirect to Monetag smart link
+        window.location.href = "https://monetag.com/smartlink/abcd1234";
+      }
     }
 
-    // Telegram ready
+    // Telegram Web App setup
     if (window.Telegram.WebApp) {
       Telegram.WebApp.expand();
     }
