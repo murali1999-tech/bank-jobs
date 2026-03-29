@@ -72,11 +72,20 @@
     }
 
     function openAd() {
-      // Show Monetag ad inside the app if SDK loaded
       if (window.Monetag && Monetag.showAd) {
-        Monetag.showAd();
+        // Show rewarded popup ad
+        Monetag.showAd('pop').then(() => {
+          // User watched ad completely or closed it
+          alert("Thanks for watching the ad! You can proceed to the next quiz.");
+          startQuiz(); // You can move to next question or next step here
+        }).catch(e => {
+          // Error occurred while showing ad
+          console.error("Ad error:", e);
+          // Optional fallback
+          window.location.href = "https://monetag.com/smartlink/abcd1234";
+        });
       } else {
-        // Fallback: redirect to Monetag smart link
+        // Fallback if SDK not loaded
         window.location.href = "https://monetag.com/smartlink/abcd1234";
       }
     }
